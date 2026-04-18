@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Veritas Lens Analyzer</title>
+  <style>
+    :root {
+      --bg: #06080f;
+      --bg-glass: rgba(255, 255, 255, 0.04);
+      --card: #0e1428;
+      --text: #e8ecf4;
+      --muted: #8892a8;
+      --accent: linear-gradient(135deg, #5b7cfa, #a78bfa);
+      --border: rgba(255, 255, 255, 0.08);
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+    }
+    body {
+      width: 380px;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+    }
+    .header {
+      padding: 16px 20px;
+      background: rgba(255, 255, 255, 0.02);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .header h2 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+    .content { padding: 20px; }
+    .url-box {
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--bg-glass);
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      word-break: break-all;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+    .analyze-btn {
+      width: 100%;
+      padding: 14px;
+      font-weight: 700;
+      font-size: 14px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 15px rgba(91, 124, 250, 0.2);
+    }
+    .analyze-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(91, 124, 250, 0.3); }
+    .analyze-btn:disabled { opacity: 0.6; cursor: wait; transform: none; }
+    
+    #result { display: none; margin-top: 24px; animation: slideUp 0.4s ease-out; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .score-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .score-circle {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 5px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .score-num { font-size: 36px; font-weight: 900; line-height: 1; }
+    .score-label { font-size: 11px; font-weight: 700; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+    
+    .metrics-grid {
+      display: grid;
+      gap: 12px;
+    }
+    .metric-card {
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .metric-info { display: flex; flex-direction: column; }
+    .metric-name { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; margin-bottom: 2px; }
+    .metric-status { font-size: 13px; font-weight: 700; }
+    .metric-score { font-size: 14px; font-weight: 800; color: var(--text); }
+
+    .error-box { margin-top: 16px; padding: 12px; background: rgba(248, 113, 113, 0.1); border: 1px solid rgba(248, 113, 113, 0.2); border-radius: 8px; color: var(--danger); font-size: 12px; text-align: center; display: none; }
+    .footer { margin-top: 24px; text-align: center; border-top: 1px solid var(--border); padding-top: 16px; }
+    .footer a { color: #5b7cfa; text-decoration: none; font-size: 12px; font-weight: 600; }
+    .footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h2>🛡️ Veritas Lens</h2>
+  </div>
+  <div class="content">
+    <div class="url-box" id="url-display">Fetching URL...</div>
+    <button class="analyze-btn" id="analyze-btn">Analyze Accuracy</button>
+    <div id="error" class="error-box"></div>
+    
+    <div id="result">
+      <div class="score-container">
+        <div class="score-circle" id="score-circle">
+          <div class="score-num" id="score-num">--</div>
+          <div class="score-label" id="score-label">--</div>
+        </div>
+      </div>
+      
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-info">
+            <span class="metric-name">🤖 AI Analysis</span>
+            <span class="metric-status" id="ai-status">Checking...</span>
+          </div>
+          <div class="metric-score" id="ai-score">--</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-info">
+            <span class="metric-name">🏢 Source Base</span>
+            <span class="metric-status" id="source-status">Checking...</span>
+          </div>
+          <div class="metric-score" id="source-score">--</div>
+        </div>
+      </div>
+      
+      <div class="footer">
+        <a href="http://localhost:5173" id="open-app-link" target="_blank">Full Credibility Report ↗</a>
+      </div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

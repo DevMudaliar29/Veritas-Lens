@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Veritas Lens",
+  "description": "AI-Powered Media Credibility Analyzer — Instantly verify any news article while browsing.",
+  "version": "1.0.0",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Veritas Lens — Analyze This Page"
+  },
+  "permissions": ["activeTab"]
+}
